@@ -45,6 +45,16 @@ function applyTheme(theme) {
   <div id="ab"><button id="btnB" class="rb">B</button><button id="btnA" class="rb">A</button></div>
 </div>
 <script>window.CP_BASE = '';</script>
+<script>
+// s1744 first-open fix: the Pana grid keeps the trick iframe hidden until its window 'load' event, and every image started before
+// load holds that event. Game scripts start ~470 hd/ images at boot, so on a phone's first open (nothing cached) load took 70s+ and the
+// game never showed; a reload was all 304s, so it worked. hd/ images (except the title art) are held until load, then started.
+(function(){var P=HTMLImageElement.prototype,D=Object.getOwnPropertyDescriptor(P,'src'),q=[],want=new WeakMap();
+ Object.defineProperty(P,'src',{configurable:true,enumerable:D.enumerable,get:function(){return want.has(this)?want.get(this):D.get.call(this);},
+  set:function(u){if(q&&/(^|\/)hd\//.test(String(u))&&!/hd\/title\./.test(String(u))){want.set(this,u);q.push(this);return;}want.delete(this);D.set.call(this,u);}});
+ function go(){if(!q)return;var a=q;q=null;Object.defineProperty(P,'src',D);for(var i=0;i<a.length;i++)if(want.has(a[i])){var u=want.get(a[i]);want.delete(a[i]);D.set.call(a[i],u);}}
+ if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,0);},{once:true});})();
+</script>
 <script src="wb.9e97b4a076.min.js"></script>
 </body>
 </html>
