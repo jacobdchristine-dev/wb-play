@@ -38,7 +38,9 @@ function applyTheme(theme) {
 <link rel="stylesheet" href="wb.css?v=1798730005">
 </head>
 <body>
-<div id="wrap"><canvas id="screen" width="160" height="144"></canvas></div>
+<style>/* s1751 first open: title art + LOADING over the canvas until the game draws its own title */#screen{background:#000 url(hd/title.webp?v=1795000900) center/100% 100% no-repeat}#wbLoad{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:bold 12px monospace;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}</style>
+<div id="wrap"><canvas id="screen" width="160" height="144"></canvas><div id="wbLoad">LOADING...</div></div>
+<script>(function(){var w=document.getElementById('wrap');if(w&&getComputedStyle(w).position==='static')w.style.position='relative';var iv=setInterval(function(){if(window.WB&&WB.mode&&WB.mode!=='boot'&&WB.mode!=='loading'){clearInterval(iv);var e=document.getElementById('wbLoad');if(e)e.remove();}},200);})();</script>
 <div id="pad">
   <div id="dpad" aria-label="D-pad"><span class="u"></span><span class="d"></span><span class="l"></span><span class="r"></span><i></i></div>
   <button id="btnStart" class="sbtn">MENU</button>
@@ -55,6 +57,6 @@ function applyTheme(theme) {
  function go(){if(!q)return;var a=q;q=null;Object.defineProperty(P,'src',D);for(var i=0;i<a.length;i++)if(want.has(a[i])){var u=want.get(a[i]);want.delete(a[i]);D.set.call(a[i],u);}}
  if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,0);},{once:true});})();
 </script>
-<script src="wb.9e97b4a076.min.js"></script>
+<script>/* s1751: game bundle loads after window load (the Pana grid shows the iframe on load) */(function(){var done;window.WB_CHUNKS=new Promise(function(r){done=r;});function go(){var s=document.createElement("script");s.src="wb.6937cdeb3d.min.js";s.onload=s.onerror=function(){document.dispatchEvent(new Event("DOMContentLoaded"));window.dispatchEvent(new Event("load"));done();};document.body.appendChild(s);}document.readyState==="complete"?go():addEventListener("load",go,{once:true});})();</script>
 </body>
 </html>
