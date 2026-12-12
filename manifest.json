@@ -1,8 +1,9 @@
 {
  "name": "Wildbound",
  "short_name": "Wildbound",
- "start_url": "./",
- "scope": "./",
+ "id": "/wb-play/",
+ "start_url": "/wb-play/",
+ "scope": "/wb-play/",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#000000",
